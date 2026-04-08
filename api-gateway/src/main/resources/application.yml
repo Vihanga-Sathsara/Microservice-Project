@@ -2,40 +2,5 @@ spring:
     application:
         name: api-gateway
 
-#    cloud:
-#        gateway:
-#            routes:
-#                - id: zone-service
-#                  uri: http://localhost:8081
-#                  predicates:
-#                      - Path=/api/zones/**
-#
-#                - id: sensor-service
-#                  uri: http://localhost:8082
-#                  predicates:
-#                      - Path=/api/sensors/**
-#
-#                - id: automation-service
-#                  uri: http://localhost:8083
-#                  predicates:
-#                      - Path=/api/automation/**
-#
-#                - id: crop-service
-#                  uri: http://localhost:8084
-#                  predicates:
-#                      - Path=/api/crops/**
-#
-#                - id: auth-api
-#                  uri: http://localhost:8085
-#                  predicates:
-#                      - Path=/auth/**,/access-token/**
-#
-#eureka:
-#    client:
-#        service-url:
-#            defaultZone: http://localhost:8761/eureka
-#
-#
-jwt:
-  secret: b2e9064bd2b9766bd24ec257d2469da5e021c5c4d3990fa6c1d562741c94fd87
-
+    config:
+      import: optional:configserver:http://localhost:8888
