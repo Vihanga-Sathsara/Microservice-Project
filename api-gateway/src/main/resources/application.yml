@@ -36,5 +36,6 @@ spring:
 #            defaultZone: http://localhost:8761/eureka
 #
 #
-#jwt:
-#  secret: b2e9064bd2b9766bd24ec257d2469da5e021c5c4d3990fa6c1d562741c94fd87
+jwt:
+  secret: b2e9064bd2b9766bd24ec257d2469da5e021c5c4d3990fa6c1d562741c94fd87
+
