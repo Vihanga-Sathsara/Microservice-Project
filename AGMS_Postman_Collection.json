@@ -1,0 +1,212 @@
+{
+  "info": {
+    "_postman_id": "784e0e43-acec-4e06-b44c-fa5e39e6264e",
+    "name": "AGMS_Postman_Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+
+  "item": [
+    {
+      "name": "AUTH SERVICE",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "http://localhost:8080/auth/login",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["auth", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"vihanga\",\n  \"password\": \"vihanga1234\"\n}"
+            }
+          }
+        },
+
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "http://localhost:8080/auth/refresh",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["auth", "refresh"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"PASTE_REFRESH_TOKEN_HERE\"\n}"
+            }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "ZONE SERVICE",
+      "item": [
+        {
+          "name": "ADD ZONE (apple-zone)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "2e0edf2454247acbc9e9eb20c126766c442b6796871ee9a964aa63e9fb4375b3"
+                }
+              ]
+            },
+            "method": "POST",
+            "url": {
+              "raw": "http://localhost:8080/api/zones",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "zones"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"apple-zone\",\n  \"minTemp\": 18.0,\n  \"maxTemp\": 30.0\n}"
+            }
+          }
+        },
+
+        {
+          "name": "GET ZONE (apple-zone id)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "2e0edf2454247acbc9e9eb20c126766c442b6796871ee9a964aa63e9fb4375b3"
+                }
+              ]
+            },
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/zones/apple-zone",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "zones", "apple-zone"]
+            }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "SENSOR SERVICE",
+      "item": [
+        {
+          "name": "LATEST SENSOR DATA",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "2e0edf2454247acbc9e9eb20c126766c442b6796871ee9a964aa63e9fb4375b3"
+                }
+              ]
+            },
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/sensors/latest",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "sensors", "latest"]
+            }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "AUTOMATION SERVICE",
+      "item": [
+        {
+          "name": "PROCESS SENSOR DATA",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "2e0edf2454247acbc9e9eb20c126766c442b6796871ee9a964aa63e9fb4375b3"
+                }
+              ]
+            },
+            "method": "POST",
+            "url": {
+              "raw": "http://localhost:8080/api/automation/process",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "automation", "process"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zoneId\": \"apple-zone\",\n  \"deviceId\": \"device-001\",\n  \"temperature\": 35.5,\n  \"humidity\": 60.0,\n  \"capturedAt\": \"2026-04-12T10:00:00Z\"\n}"
+            }
+          }
+        },
+
+        {
+          "name": "GET LOGS",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "2e0edf2454247acbc9e9eb20c126766c442b6796871ee9a964aa63e9fb4375b3"
+                }
+              ]
+            },
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/automation/logs",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "automation", "logs"]
+            }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "CROP SERVICE",
+      "item": [
+        {
+          "name": "REGISTER CROP",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "2e0edf2454247acbc9e9eb20c126766c442b6796871ee9a964aa63e9fb4375b3"
+                }
+              ]
+            },
+            "method": "POST",
+            "url": {
+              "raw": "http://localhost:8080/api/crops",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "crops"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cropName\": \"Tomato Batch A\",\n  \"quantity\": 120,\n  \"userId\": \"vihanga\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
